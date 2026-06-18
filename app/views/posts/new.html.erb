@@ -1,0 +1,51 @@
+<h1>(自分の題名)</h1>
+<h3>新規task</h3>
+<%= form_for @post do |f| %>
+
+  <div class="field">
+    <%= f.label :カレンダー %>
+    <%= f.text_field :calendar, :size => 30 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :課題のジャンル  %>
+    <%= f.select :genre, 
+    [["A", "A"], 
+    ["B", "B"], 
+    ["C", "C"]], include_blank: "選択して下さい" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :タイトル  %>
+    <%= f.text_field :title, :size => 10 %>
+  </div>
+
+
+  <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", posts_path %>
+
+<%= form_with(model: @post, local: true) do |form| %>
+
+  <div class="title">
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+    <div class="time">
+    <%= form.label :start_time %>
+    <%= form.datetime_select :start_time %>
+  </div>
+  
+  <div class="content">
+    <%= form.label :content %>
+    <%= form.text_field :content %>
+  </div>
+
+
+  <div class="submit">
+    <%= form.submit %>
+  </div>
+
+<% end %>
